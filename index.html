@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AdConnect" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.svg" />
+  <title>AdConnect — المنصة الذكية للإعلانات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: #eff6ff;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    .role-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .role-chip {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .role-chip.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 26px 20px 70px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%, #f0f9ff 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px 18px;
+      }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .mockup-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .mockup-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .live-pill {
+      background: #dcfce7;
+      color: #15803d;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .feed-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      font-size: 0.84rem;
+    }
+
+    .feed-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .feed-metric {
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.9rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .st-active, .st-approved, .st-completed {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .st-pending {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    .method-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .method-list li {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: 0.25s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .wa-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 90;
+      background: #16a34a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.35);
+    }
+
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      margin-top: 40px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-badge">AC</div>
+        <div>
+          AdConnect
+          <span class="brand-sub">أدكونكت — منصة الإعلانات والناشرين</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">الرئيسية</button>
+        <button class="nav-btn" data-view="dashboard" onclick="switchView('dashboard')">لوحة التحكم</button>
+        <button class="nav-btn" data-view="payments" onclick="switchView('payments')">الشحن والسحب</button>
+        <button class="nav-btn" data-view="legal" onclick="switchView('legal')">الشروط والخصوصية</button>
+        <button id="install-btn" class="btn btn-primary btn-sm" style="display:none;" onclick="installPWA()">تثبيت التطبيق</button>
+      </div>
+
+      <div class="role-switcher" title="تبديل الدور">
+        <button class="role-chip active" data-role="advertiser" onclick="switchRole('advertiser')">معلن</button>
+        <button class="role-chip" data-role="publisher" onclick="switchRole('publisher')">صاحب موقع</button>
+        <button class="role-chip" data-role="admin" onclick="switchRole('admin')">الإدارة</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <section id="view-home" class="view-section active">
+      <div class="hero">
+        <div>
+          <div class="hero-tag">تطبيق ويب جاهز للتثبيت (PWA)</div>
+          <h1>سد الفجوة بين الناشرين والمعلنين وحوّل الزيارات إلى نتائج وأرباح</h1>
+          <p>
+            تمنحك منصة <strong>AdConnect</strong> تجربة واضحة لإطلاق الحملات الإعلانية للمعلنين، وتوليد عوائد إعلانية لأصحاب المواقع عبر وسائل شحن وسحب تناسب السوق المغربي مع دعم <strong>بريد بنك</strong> و<strong>RIB</strong>.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="startAs('advertiser')">ابدأ مجاناً كمعلن</button>
+            <button class="btn btn-outline" onclick="startAs('publisher')">انضم كصاحب موقع</button>
+            <button class="btn btn-outline" onclick="switchView('payments')">طرق الشحن والسحب</button>
+          </div>
+        </div>
+
+        <div class="mockup-card">
+          <div class="mockup-top">
+            <span>نشاط المنصة المباشر</span>
+            <span class="live-pill">متصل الآن</span>
+          </div>
+          <div class="feed-item">
+            <div>
+              <strong>متجر إلكتروني مغربي</strong>
+              <div class="stat-sub">حملة نقرات مستهدفة • الدار البيضاء والرباط</div>
+            </div>
+            <span class="feed-metric">+340 نقرة</span>
+          </div>
+          <div class="feed-item">
+            <div>
+              <strong>مدونة تقنية وأخبار</strong>
+              <div class="stat-sub">إعلان بنر داخل المقال • مشاهدات حقيقية</div>
+            </div>
+            <span class="feed-metric">+1,850 مشاهدة</span>
+          </div>
+          <div class="feed-item">
+            <div>
+              <strong>سحب أرباح ناشر</strong>
+              <div class="stat-sub">تحويل عبر بريد بنك / RIB</div>
+            </div>
+            <span class="feed-metric">جاهز للسحب</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">للمعلنين (Advertisers)</div>
+          <p class="stat-sub" style="margin-bottom: 12px;">
+            اشحن محفظتك داخل التطبيق مباشرة، أنشئ حملتك، وتابع النقرات والمشاهدات والميزانية المتبقية لحظة بلحظة.
+          </p>
+          <button class="btn btn-primary btn-sm" onclick="startAs('advertiser')">الدخول للوحة المعلن</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">لأصحاب المواقع (Publishers)</div>
+          <p class="stat-sub" style="margin-bottom: 12px;">
+            أضف موقعك الإلكتروني، انسخ كود الإعلان، واحصل على تقارير الأرباح مع إمكانية السحب عبر بريد بنك أو RIB.
+          </p>
+          <button class="btn btn-outline btn-sm" onclick="startAs('publisher')">الدخول للوحة الناشر</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">تثبيت على الهاتف كأيقونة</div>
+          <p class="stat-sub" style="margin-bottom: 12px;">
+            يتضمن هذا الملف إعدادات <strong>PWA</strong> وأيقونات جاهزة لفتح المنصة كنافذة مستقلة على الهاتف عند رفعها عبر رابط HTTPS.
+          </p>
+          <button class="btn btn-outline btn-sm" onclick="switchView('payments')">طرق الشحن والسحب</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-dashboard" class="view-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+        <div>
+          <h2 id="dash-heading" style="font-size:1.45rem; font-weight:800;">لوحة تحكم المعلن</h2>
+          <p id="dash-sub" class="stat-sub">إدارة الرصيد، الحملات الإعلانية، والإحصائيات</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-success btn-sm" onclick="switchView('payments')">شحن / سحب الرصيد</button>
+          <button class="btn btn-outline btn-sm" onclick="resetDemoData()">إعادة ضبط البيانات التجريبية</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="kpi-grid"></div>
+
+      <div class="card" style="margin-bottom:22px;">
+        <div class="card-title">
+          <span id="chart-title">الأداء اليومي للحملات</span>
+          <span class="stat-sub">آخر 7 أيام</span>
+        </div>
+        <div style="height:260px;">
+          <canvas id="perfChart"></canvas>
+        </div>
+      </div>
+
+      <div id="role-panel"></div>
+
+      <div class="card" style="margin-top:22px;">
+        <div class="card-title">سجل العمليات المالية</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المرجع</th>
+                <th>النوع</th>
+                <th>الوسيلة / الحساب</th>
+                <th>المبلغ (MAD)</th>
+                <th>الحالة</th>
+                <th>التاريخ</th>
+              </tr>
+            </thead>
+            <tbody id="tx-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-payments" class="view-section">
+      <h2 style="font-size:1.45rem; font-weight:800; margin-bottom:6px;">طرق الشحن والسحب</h2>
+      <p class="stat-sub" style="margin-bottom:20px;">
+        يتم تسجيل طلبات الشحن والسحب داخل التطبيق مباشرة مع دعم بريد بنك وحسابات RIB والوسائل المعتمدة.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">شحن محفظة المعلن (داخل التطبيق)</div>
+          <p class="stat-sub" style="margin-bottom:14px;">
+            أدخل المبلغ واختر وسيلة الشحن بدون الحاجة إلى مراسلة عبر واتساب.
+          </p>
+          <form onsubmit="handleDepositSubmit(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label for="dep-amount">المبلغ (درهم MAD)</label>
+                <input type="number" id="dep-amount" min="50" step="10" value="500" required />
+              </div>
+              <div class="field">
+                <label for="dep-method">وسيلة الشحن</label>
+                <select id="dep-method">
+                  <option value="بريد بنك (Al Barid Bank)">بريد بنك (Al Barid Bank)</option>
+                  <option value="تحويل بنكي / CIH / Attijari">تحويل بنكي / CIH / Attijari</option>
+                  <option value="Cash Plus / Wafacash">Cash Plus / Wafacash</option>
+                  <option value="بطاقة بنكية (إيداع إلكتروني)">بطاقة بنكية (إيداع إلكتروني)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:14px;">
+              <label for="dep-ref">رقم مرجع العملية أو ملاحظة (اختياري)</label>
+              <input type="text" id="dep-ref" placeholder="مثال: VIR-2026-8841" />
+            </div>
+            <button type="submit" class="btn btn-primary">تأكيد طلب الشحن داخل التطبيق</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">سحب أرباح صاحب الموقع</div>
+          <p class="stat-sub" style="margin-bottom:14px;">
+            الحد الأدنى للسحب <strong>100 MAD</strong>. يمكنك السحب عبر بريد بنك أو حساب RIB أو وكالات التحويل.
+          </p>
+          <form onsubmit="handleWithdrawSubmit(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label for="wd-amount">مبلغ السحب (درهم MAD)</label>
+                <input type="number" id="wd-amount" min="100" step="10" value="250" required />
+              </div>
+              <div class="field">
+                <label for="wd-method">طريقة السحب</label>
+                <select id="wd-method">
+                  <option value="بريد بنك (Al Barid Bank)">بريد بنك (Al Barid Bank)</option>
+                  <option value="تحويل بنكي عبر RIB">تحويل بنكي عبر RIB</option>
+                  <option value="Cash Plus / Wafacash">Cash Plus / Wafacash</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="wd-bank">البنك / الجهة المستلمة</label>
+                <select id="wd-bank">
+                  <option value="بريد بنك (Al Barid Bank)">بريد بنك (Al Barid Bank)</option>
+                  <option value="CIH Bank">CIH Bank</option>
+                  <option value="Attijariwafa Bank">Attijariwafa Bank</option>
+                  <option value="BMCE / Bank of Africa">BMCE / Bank of Africa</option>
+                  <option value="Cash Plus / Wafacash">Cash Plus / Wafacash</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wd-rib">رقم RIB أو بيانات الحساب</label>
+                <input type="text" id="wd-rib" placeholder="24 رقماً لـ RIB أو رقم الحساب" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-success">إرسال طلب السحب</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ملخص الوسائل المعتمدة ومعلومات الدعم</div>
+        <ul class="method-list">
+          <li><strong>بريد بنك (Al Barid Bank):</strong> متاح لشحن المحفظة وسحب الأرباح للمستخدمين داخل المغرب.</li>
+          <li><strong>التحويل البنكي عبر RIB و CIH / Attijari:</strong> مناسب للتحويلات البنكية المنظمة وإدخال رقم الحساب RIB بوضوح.</li>
+          <li><strong>Cash Plus / Wafacash:</strong> خيار عملي للشحن والسحب داخل الوكالات المعتمدة.</li>
+          <li><strong>الدعم الفني والتواصل:</strong> البريد الإلكتروني <code>noureddineched8@gmail.com</code> — واتساب <code>+212613961533</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="view-legal" class="view-section">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">شروط الاستخدام (Terms of Service)</div>
+          <ul class="method-list">
+            <li><strong>المعلنون:</strong> يجب أن تكون جميع الإعلانات والروابط مطابقة للقوانين وخالية من المحتوى الاحتيالي أو المخالف. يحق للإدارة مراجعة أو إيقاف الحملات المخالفة.</li>
+            <li><strong>أصحاب المواقع (الناشرون):</strong> يُمنع تماماً توليد نقرات أو مشاهدات وهمية أو آلية، وأي مخالفة قد تؤدي إلى تعليق الحساب أو مراجعة الأرباح غير المستحقة.</li>
+            <li><strong>العمولات والشفافية:</strong> تُحتسب النتائج والأرصدة وفق بيانات لوحة التحكم، مع حد أدنى للسحب يبلغ 100 MAD.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">سياسة الخصوصية وبيانات التواصل</div>
+          <ul class="method-list">
+            <li><strong>حماية البيانات:</strong> تُستخدم بيانات الحساب والمعاملات لتشغيل المنصة وتحسين الخدمة ودعم المستخدمين دون بيعها لأطراف خارجية غير مخولة.</li>
+            <li><strong>إدارة الحساب والطلبات:</strong> يمكن طلب تعديل أو حذف البيانات عبر التواصل المباشر مع إدارة المنصة.</li>
+            <li><strong>البريد الإلكتروني الرسمي:</strong> <code>noureddineched8@gmail.com</code></li>
+            <li><strong>واتساب الدعم المباشر:</strong> <code>+212613961533</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <a class="wa-float" href="https://wa.me/212613961533" target="_blank" rel="noopener noreferrer">
+    واتساب الدعم: +212613961533
+  </a>
+
+  <div id="toast" class="toast"></div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>AdConnect (أدكونكت)</strong> — البريد: <code>noureddineched8@gmail.com</code> | واتساب: <code>+212613961533</code>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline btn-sm" onclick="switchView('payments')">الشحن والسحب</button>
+        <button class="btn btn-outline btn-sm" onclick="switchView('legal')">الشروط والخصوصية</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'adconnect_state_v1';
+
+    const DEFAULT_STATE = {
+      role: 'advertiser',
+      advertiserBalance: 1450,
+      publisherBalance: 620,
+      campaigns: [
+        { id: 'CMP-101', name: 'حملة متجر الأناقة المغربية', type: 'CPC (نقرة)', budget: 800, spent: 350, clicks: 420, impressions: 14800, status: 'active' },
+        { id: 'CMP-102', name: 'إطلاق تطبيق خدمات محلي', type: 'CPM (ألف ظهور)', budget: 650, spent: 210, clicks: 195, impressions: 21000, status: 'active' }
+      ],
+      sites: [
+        { id: 'SIT-201', domain: 'techmaroc-blog.ma', category: 'تقنية ومحتوى رقمي', impressions: 34200, clicks: 680, earnings: 390, status: 'active' },
+        { id: 'SIT-202', domain: 'souq-news.com', category: 'أخبار ومقالات', impressions: 22500, clicks: 410, earnings: 230, status: 'active' }
+      ],
+      transactions: [
+        { id: 'TX-9001', role: 'advertiser', type: 'شحن محفظة', method: 'بريد بنك (Al Barid Bank)', amount: 1000, status: 'completed', date: '2026-12-15' },
+        { id: 'TX-9002', role: 'publisher', type: 'سحب أرباح', method: 'بريد بنك / RIB', amount: 300, status: 'completed', date: '2026-12-16' }
+      ]
+    };
+
+    let state = loadState();
+    let chartInstance = null;
+    let deferredPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('install-btn');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      const btn = document.getElementById('install-btn');
+      if (btn) btn.style.display = 'none';
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+
+      if (viewName === 'dashboard') {
+        renderDashboard();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchRole(roleName) {
+      state.role = roleName;
+      saveState();
+      document.querySelectorAll('.role-chip').forEach(chip => {
+        chip.classList.toggle('active', chip.dataset.role === roleName);
+      });
+      renderDashboard();
+    }
+
+    function startAs(roleName) {
+      switchRole(roleName);
+      switchView('dashboard');
+    }
+
+    function renderDashboard() {
+      const role = state.role;
+      const heading = document.getElementById('dash-heading');
+      const sub = document.getElementById('dash-sub');
+      const kpiGrid = document.getElementById('kpi-grid');
+      const rolePanel = document.getElementById('role-panel');
+
+      if (role === 'advertiser') {
+        heading.textContent = 'لوحة تحكم المعلن';
+        sub.textContent = 'إدارة رصيد الإعلانات والحملات والنتائج';
+
+        const totalClicks = state.campaigns.reduce((a, b) => a + b.clicks, 0);
+        const totalImpr = state.campaigns.reduce((a, b) => a + b.impressions, 0);
+
+        kpiGrid.innerHTML = `
+          <div class="card">
+            <div class="stat-sub">رصيد المحفظة المتاح</div>
+            <div class="stat-val">${state.advertiserBalance.toLocaleString()} MAD</div>
+          </div>
+          <div class="card">
+            <div class="stat-sub">إجمالي النقرات</div>
+            <div class="stat-val">${totalClicks.toLocaleString()}</div>
+          </div>
+          <div class="card">
+            <div class="stat-sub">إجمالي المشاهدات</div>
+            <div class="stat-val">${totalImpr.toLocaleString()}</div>
+          </div>
+        `;
+
+        rolePanel.innerHTML = `
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-title">إنشاء حملة إعلانية جديدة</div>
+            <form onsubmit="createCampaign(event)">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="cmp-name">اسم الحملة</label>
+                  <input type="text" id="cmp-name" placeholder="مثال: عرض خاص لنهاية السنة" required />
+                </div>
+                <div class="field">
+                  <label for="cmp-type">نظام التسعير</label>
+                  <select id="cmp-type">
+                    <option value="CPC (نقرة)">CPC (نقرة)</option>
+                    <option value="CPM (ألف ظهور)">CPM (ألف ظهور)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cmp-budget">ميزانية الحملة (MAD)</label>
+                  <input type="number" id="cmp-budget" min="50" step="10" value="200" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">إطلاق الحملة</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title">حملاتي الإعلانية</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الرمز</th>
+                    <th>اسم الحملة</th>
+                    <th>النظام</th>
+                    <th>الميزانية</th>
+                    <th>النقرات</th>
+                    <th>المشاهدات</th>
+                    <th>الحالة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.campaigns.map(c => `
+                    <tr>
+                      <td>${c.id}</td>
+                      <td><strong>${c.name}</strong></td>
+                      <td>${c.type}</td>
+                      <td>${c.budget} MAD</td>
+                      <td>${c.clicks}</td>
+                      <td>${c.impressions.toLocaleString()}</td>
+                      <td><span class="status-pill st-active">نشطة</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (role === 'publisher') {
+        heading.textContent = 'لوحة تحكم صاحب الموقع';
+        sub.textContent = 'إدارة المواقع وأكواد الإعلانات والأرباح وطلبات السحب';
+
+        const totalImpr = state.sites.reduce((a, b) => a + b.impressions, 0);
+        const totalClicks = state.sites.reduce((a, b) => a + b.clicks, 0);
+
+        kpiGrid.innerHTML = `
+          <div class="card">
+            <div class="stat-sub">الأرباح القابلة للسحب</div>
+            <div class="stat-val">${state.publisherBalance.toLocaleString()} MAD</div>
+          </div>
+          <div class="card">
+            <div class="stat-sub">مشاهدات المواقع</div>
+            <div class="stat-val">${totalImpr.toLocaleString()}</div>
+          </div>
+          <div class="card">
+            <div class="stat-sub">نقرات المواقع</div>
+            <div class="stat-val">${totalClicks.toLocaleString()}</div>
+          </div>
+        `;
+
+        rolePanel.innerHTML = `
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-title">إضافة موقع جديد وتوليد كود الإعلان</div>
+            <form onsubmit="addSite(event)">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="site-domain">نطاق الموقع (Domain)</label>
+                  <input type="text" id="site-domain" placeholder="example.ma" required />
+                </div>
+                <div class="field">
+                  <label for="site-cat">تصنيف الموقع</label>
+                  <input type="text" id="site-cat" placeholder="أخبار، تقنية، تجارة..." required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">إضافة الموقع</button>
+            </form>
+            <div class="code-box">&lt;script src="https://adconnect.example/tag.js" data-publisher="pub_demo" async&gt;&lt;/script&gt;</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">مواقعي المسجلة</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الرمز</th>
+                    <th>الموقع</th>
+                    <th>التصنيف</th>
+                    <th>المشاهدات</th>
+                    <th>النقرات</th>
+                    <th>الأرباح</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.sites.map(s => `
+                    <tr>
+                      <td>${s.id}</td>
+                      <td><strong>${s.domain}</strong></td>
+                      <td>${s.category}</td>
+                      <td>${s.impressions.toLocaleString()}</td>
+                      <td>${s.clicks}</td>
+                      <td><strong>${s.earnings} MAD</strong></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        heading.textContent = 'لوحة الإدارة (Admin)';
+        sub.textContent = 'متابعة الحملات والمواقع وطلبات الشحن والسحب';
+
+        const pendingTx = state.transactions.filter(t => t.status === 'pending').length;
+
+        kpiGrid.innerHTML = `
+          <div class="card">
+            <div class="stat-sub">إجمالي الحملات</div>
+            <div class="stat-val">${state.campaigns.length}</div>
+          </div>
+          <div class="card">
+            <div class="stat-sub">إجمالي المواقع</div>
+            <div class="stat-val">${state.sites.length}</div>
+          </div>
+          <div class="card">
+            <div class="stat-sub">عمليات قيد المراجعة</div>
+            <div class="stat-val">${pendingTx}</div>
+          </div>
+        `;
+
+        rolePanel.innerHTML = `
+          <div class="card">
+            <div class="card-title">مراجعة واعتماد العمليات المالية</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المرجع</th>
+                    <th>النوع</th>
+                    <th>الوسيلة</th>
+                    <th>المبلغ</th>
+                    <th>الحالة</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.transactions.map(tx => `
+                    <tr>
+                      <td>${tx.id}</td>
+                      <td>${tx.type}</td>
+                      <td>${tx.method}</td>
+                      <td>${tx.amount} MAD</td>
+                      <td><span class="status-pill ${tx.status === 'completed' ? 'st-completed' : 'st-pending'}">${tx.status === 'completed' ? 'مكتمل' : 'قيد المعالجة'}</span></td>
+                      <td>
+                        ${tx.status !== 'completed'
+                          ? `<button class="btn btn-success btn-sm" onclick="approveTx('${tx.id}')">اعتماد</button>`
+                          : '—'}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      renderTransactionsTable();
+      renderChart();
+    }
+
+    function renderTransactionsTable() {
+      const tbody = document.getElementById('tx-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = state.transactions.map(tx => `
+        <tr>
+          <td>${tx.id}</td>
+          <td>${tx.type}</td>
+          <td>${tx.method}</td>
+          <td><strong>${tx.amount} MAD</strong></td>
+          <td><span class="status-pill ${tx.status === 'completed' ? 'st-completed' : 'st-pending'}">${tx.status === 'completed' ? 'مكتمل' : 'قيد المعالجة'}</span></td>
+          <td>${tx.date}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById('perfChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+      if (chartInstance) chartInstance.destroy();
+
+      const labels = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
+      const dataSeries = state.role === 'publisher'
+        ? [75, 92, 88, 110, 105, 130, 120]
+        : [120, 165, 145, 210, 190, 245, 230];
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: state.role === 'publisher' ? 'عوائد / نشاط يومي' : 'نقرات وتفاعل يومي',
+            data: dataSeries,
+            borderColor: '#1d4ed8',
+            backgroundColor: 'rgba(29, 78, 216, 0.12)',
+            fill: true,
+            tension: 0.35,
+            borderWidth: 2.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: true } }
+        }
+      });
+    }
+
+    function createCampaign(e) {
+      e.preventDefault();
+      const name = document.getElementById('cmp-name').value.trim();
+      const type = document.getElementById('cmp-type').value;
+      const budget = Number(document.getElementById('cmp-budget').value);
+
+      if (!name || budget <= 0) return;
+      if (budget > state.advertiserBalance) {
+        showToast('الرصيد غير كافٍ، يرجى شحن المحفظة أولاً');
+        return;
+      }
+
+      state.advertiserBalance -= budget;
+      state.campaigns.unshift({
+        id: 'CMP-' + Math.floor(100 + Math.random() * 900),
+        name,
+        type,
+        budget,
+        spent: 0,
+        clicks: 0,
+        impressions: 0,
+        status: 'active'
+      });
+      saveState();
+      renderDashboard();
+      e.target.reset();
+      showToast('تم إنشاء الحملة الإعلانية بنجاح');
+    }
+
+    function addSite(e) {
+      e.preventDefault();
+      const domain = document.getElementById('site-domain').value.trim();
+      const category = document.getElementById('site-cat').value.trim();
+      if (!domain || !category) return;
+
+      state.sites.unshift({
+        id: 'SIT-' + Math.floor(100 + Math.random() * 900),
+        domain,
+        category,
+        impressions: 0,
+        clicks: 0,
+        earnings: 0,
+        status: 'active'
+      });
+      saveState();
+      renderDashboard();
+      e.target.reset();
+      showToast('تمت إضافة الموقع وتوليد الكود');
+    }
+
+    function handleDepositSubmit(e) {
+      e.preventDefault();
+      const amount = Number(document.getElementById('dep-amount').value);
+      const method = document.getElementById('dep-method').value;
+      const ref = document.getElementById('dep-ref').value.trim();
+
+      if (amount < 50) {
+        showToast('الحد الأدنى للشحن هو 50 MAD');
+        return;
+      }
+
+      state.advertiserBalance += amount;
+      state.transactions.unshift({
+        id: 'TX-' + Math.floor(1000 + Math.random() * 9000),
+        role: 'advertiser',
+        type: 'شحن محفظة',
+        method: ref ? `${method} (${ref})` : method,
+        amount,
+        status: 'completed',
+        date: new Date().toISOString().slice(0, 10)
+      });
+
+      saveState();
+      e.target.reset();
+      showToast(`تم شحن المحفظة بمبلغ ${amount} MAD داخل التطبيق`);
+      if (document.getElementById('view-dashboard').classList.contains('active')) {
+        renderDashboard();
+      }
+    }
+
+    function handleWithdrawSubmit(e) {
+      e.preventDefault();
+      const amount = Number(document.getElementById('wd-amount').value);
+      const method = document.getElementById('wd-method').value;
+      const bank = document.getElementById('wd-bank').value;
+      const rib = document.getElementById('wd-rib').value.trim();
+
+      if (amount < 100) {
+        showToast('الحد الأدنى للسحب هو 100 MAD');
+        return;
+      }
+      if (amount > state.publisherBalance) {
+        showToast('رصيد الأرباح المتاح غير كافٍ');
+        return;
+      }
+
+      state.publisherBalance -= amount;
+      state.transactions.unshift({
+        id: 'TX-' + Math.floor(1000 + Math.random() * 9000),
+        role: 'publisher',
+        type: 'سحب أرباح',
+        method: `${method} — ${bank} (${rib})`,
+        amount,
+        status: 'pending',
+        date: new Date().toISOString().slice(0, 10)
+      });
+
+      saveState();
+      e.target.reset();
+      showToast(`تم إرسال طلب سحب ${amount} MAD`);
+      if (document.getElementById('view-dashboard').classList.contains('active')) {
+        renderDashboard();
+      }
+    }
+
+    function approveTx(txId) {
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx) return;
+      tx.status = 'completed';
+      saveState();
+      renderDashboard();
+      showToast('تم اعتماد العملية');
+    }
+
+    function resetDemoData() {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      renderDashboard();
+      showToast('تمت إعادة ضبط البيانات التجريبية');
+    }
+
+    renderDashboard();
+  </script>
+</body>
+</html>

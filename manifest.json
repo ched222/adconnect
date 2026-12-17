@@ -1,0 +1,26 @@
+{
+  "name": "AdConnect — أدكونكت للإعلانات",
+  "short_name": "AdConnect",
+  "description": "منصة الإعلانات والناشرين مع دعم بريد بنك و RIB وشحن المحفظة داخل التطبيق",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "./icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
